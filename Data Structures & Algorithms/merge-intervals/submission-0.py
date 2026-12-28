@@ -1,0 +1,13 @@
+class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        
+        intervals.sort(key = lambda x: x[0])
+        merged = [intervals[0]]
+
+        for start, end in intervals:
+            if start <= merged[-1][1] and end > merged[-1][1]:
+                merged[-1][1] = end
+            elif start > merged[-1][1]:
+                merged.append([start, end])
+
+        return merged
